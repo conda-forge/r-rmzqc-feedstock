@@ -1,18 +1,18 @@
-{% set version = "0.7.0" %}
+{% set version = "0.7.1" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
   name: r-rmzqc
-  version: '{{ version|replace("-", "_") }}'
+  version: {{ version|replace("-", "_") }}
 
 source:
   url:
     - {{ cran_mirror }}/src/contrib/rmzqc_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/rmzqc/rmzqc_{{ version }}.tar.gz
-  sha256: 46fbbe795679da146b1f17a8c57dc8b63b58959748f3161988f121978dbbb16a
+  sha256: 015e5b678314a93c83d2114b8b5eae6c3f7fc44a7c1990c6e2c65a04fd2cd0b2
 
 build:
-  number: 2
+  number: 0
   noarch: generic
   rpaths:
     - lib/R/lib/
@@ -51,8 +51,8 @@ test:
 about:
   home: https://github.com/MS-Quality-hub/rmzqc
   license: MIT
-  summary: Reads, writes and validates 'mzQC' files. The 'mzQC' format is a standardized file format for the exchange, transmission, and archiving of quality metrics derived from biological mass spectrometry data, as defined by the HUPO-PSI (Human Proteome Organisation - Proteomics Standards Initiative) Quality Control working
-    group. See <https://hupo-psi.github.io/mzQC/> for details.
+  summary: Reads, writes and validates 'mzQC' files. The 'mzQC' format is a standardized file format for the exchange, transmission, and archiving of quality metrics derived from biological mass spectrometry data, as defined by the HUPO-PSI (Human Proteome Organisation - Proteomics Standards Initiative) Quality Control
+    working group. See <https://hupo-psi.github.io/mzQC/> for details.
   license_family: MIT
   license_file:
     - {{ environ["PREFIX"] }}/lib/R/share/licenses/MIT
